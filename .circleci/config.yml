@@ -1,3 +1,4 @@
+
 version: 2.1
 
 jobs:
@@ -55,12 +56,30 @@ jobs:
             mvn clean package -DskipTests
 
       # =========================
-      # Docker
+      # 6. Validate Prometheus Config
+      # =========================
+      - run:
+          name: Validate Prometheus Configuration
+          command: |
+            echo "Downloading Prometheus promtool..."
+
+            curl -fsSL \
+              https://github.com/prometheus/prometheus/releases/download/v3.5.0/prometheus-3.5.0.linux-amd64.tar.gz \
+              -o /tmp/prometheus.tar.gz
+
+            tar -xzf /tmp/prometheus.tar.gz -C /tmp
+
+            echo "Checking Prometheus configuration..."
+
+            /tmp/prometheus-3.5.0.linux-amd64/promtool check config monitoring/prometheus.yml
+
+      # =========================
+      # 7. Setup Docker
       # =========================
       - setup_remote_docker
 
       # =========================
-      # Login Docker Hub
+      # 8. Login Docker Hub
       # =========================
       - run:
           name: Login to Docker Hub
@@ -70,7 +89,7 @@ jobs:
               --password-stdin
 
       # =========================
-      # Build Docker Images
+      # 9. Build Docker Images
       # =========================
       - run:
           name: Build Docker Images
@@ -96,7 +115,7 @@ jobs:
               product-service
 
       # =========================
-      # Push Docker Images
+      # 10. Push Docker Images
       # =========================
       - run:
           name: Push Docker Images
