@@ -4,3 +4,19 @@ spring:
 
   config:
     import: "configserver:http://config-server:8888"
+  
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+  endpoint:
+    health:
+      show-details: always
+
+  prometheus:
+    metrics:
+      export:
+        enabled: true

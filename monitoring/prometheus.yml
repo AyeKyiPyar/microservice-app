@@ -1,0 +1,29 @@
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+
+  # ---------------- PROMETHEUS ----------------
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # ---------------- PRODUCT SERVICE ----------------
+  - job_name: 'product-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['product-service:8082']
+
+  # ---------------- CATEGORY SERVICE ----------------
+  - job_name: 'category-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['category-service:8083']
+
+  # ---------------- API GATEWAY ----------------
+  - job_name: 'api-gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['api-gateway:8080']

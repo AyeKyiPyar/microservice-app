@@ -10,9 +10,19 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
 
+         /**
+     * Configures allowed cross-origin requests for all endpoints.
+     */
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:5173") // frontend URL
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                // Use a wildcard during development.
+                .allowedOriginPatterns("*")
+                .allowedMethods(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "OPTIONS"
+                )
                 .allowedHeaders("*")
                 .allowCredentials(true);
     }
