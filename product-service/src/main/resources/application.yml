@@ -1,17 +1,18 @@
+
 spring:
   application:
     name: product-service
+
+  config:
+    import: "optional:configserver:http://config-server:8888"
 
 eureka:
   client:
     service-url:
       defaultZone: http://eureka-server:8761/eureka/
 
-  config:
-    import: "optional:configserver:http://config-server:8888"
-
 server:
-  port: 0   # optional (can be overridden by Config Server)
+  port: 0   # Can be overridden by Config Server
 
 management:
   endpoints:

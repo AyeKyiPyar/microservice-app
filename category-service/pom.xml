@@ -74,12 +74,10 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- Spring Boot Actuator -->
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-actuator</artifactId>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-config</artifactId>
         </dependency>
-
         <!-- Prometheus Registry -->
         <dependency>
             <groupId>io.micrometer</groupId>
